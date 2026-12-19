@@ -84,3 +84,29 @@ binary_sensor:
         max_length: 20s
         then:
           - switch.turn_on: factory_reset_switch
+
+# Diagnostics for HA history: RSSI, uptime, reboot cause, chip temperature.
+# 4.2.0 keeps LIGHT power save so we can baseline heat before changing Wi-Fi.
+debug:
+  update_interval: 60s
+
+sensor:
+  - platform: wifi_signal
+    name: WiFi Signal
+    update_interval: 60s
+    entity_category: diagnostic
+
+  - platform: uptime
+    name: Uptime
+    entity_category: diagnostic
+
+  - platform: internal_temperature
+    name: Internal Temperature
+    update_interval: 60s
+    entity_category: diagnostic
+
+text_sensor:
+  - platform: debug
+    reset_reason:
+      name: Reset Reason
+      entity_category: diagnostic
