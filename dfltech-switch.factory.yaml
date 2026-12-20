@@ -14,6 +14,16 @@ ota:
 
 update:
   - platform: http_request
+    id: firmware_update
     name: Firmware
     device_class: firmware
     source: https://dflourusso.github.io/ha-esphome-switch/firmware/manifest.json
+
+# Manual manifest check from the HA device page. Does not install firmware.
+button:
+  - platform: template
+    name: Check for Updates
+    entity_category: diagnostic
+    on_press:
+      - update.check:
+          id: firmware_update
