@@ -17,12 +17,11 @@ logger:
 api:
 
 # Lower TX power reduces heat on Super Mini boards (also helps RF stability).
-# NONE keeps the radio awake so HA keepalives are not missed after idle.
-# LIGHT saved heat, but the switch went unavailable until the next reconnect.
+# LIGHT keeps the in-wall Super Mini cooler. NONE reached ~85 C in the 4x2 box.
 # Fallback AP starts after 90s without STA — prefer USB Improv for first setup.
 wifi:
   output_power: 8.5dB
-  power_save_mode: none
+  power_save_mode: LIGHT
   reboot_timeout: 0s
   ap:
     password: "dfltech-setup"
