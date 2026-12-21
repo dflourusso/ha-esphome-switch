@@ -3,6 +3,15 @@ esphome:
   friendly_name: DFLTech Switch
   name_add_mac_suffix: true
   min_version: 2026.6.0
+  includes:
+    - last_failure.h
+  on_boot:
+    priority: -100
+    then:
+      - lambda: last_failure_setup();
+      - text_sensor.template.publish:
+          id: last_failure
+          state: !lambda return last_failure_text();
 
 esp32:
   board: esp32-s3-devkitc-1
@@ -16,15 +25,24 @@ logger:
 
 api:
 
-# Lower TX power reduces heat on Super Mini boards (also helps RF stability).
 # LIGHT keeps the in-wall Super Mini cooler. NONE reached ~85 C in the 4x2 box.
+# 20 dB held the far-AP bench link; 8.5 dB dropped around -94 dBm.
 # Fallback AP starts after 90s without STA — prefer USB Improv for first setup.
 wifi:
-  output_power: 8.5dB
+  output_power: 20dB
   power_save_mode: LIGHT
   reboot_timeout: 0s
   ap:
     password: "dfltech-setup"
+  on_connect:
+    - lambda: last_failure_on_connect();
+    - text_sensor.template.publish:
+        id: last_failure
+        state: !lambda return last_failure_text();
+  on_disconnect:
+    - text_sensor.template.publish:
+        id: last_failure
+        state: !lambda return last_failure_text();
 
 # Provision Wi-Fi over the same USB session after browser flash (preferred over SoftAP).
 improv_serial:
@@ -109,3 +127,9 @@ text_sensor:
     reset_reason:
       name: Reset Reason
       entity_category: diagnostic
+
+  - platform: template
+    id: last_failure
+    name: Last Failure
+    entity_category: diagnostic
+
