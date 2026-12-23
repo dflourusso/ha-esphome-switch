@@ -22,11 +22,13 @@ After install, keep USB connected and use **Configure Wi-Fi** in the installer d
 
 **Preferred:** use **Configure Wi-Fi** in the browser installer while USB is still connected.
 
-**Fallback (SoftAP):**
+**Fallback (SoftAP), only when no Wi-Fi is saved:**
 
 1. The device starts a Wi-Fi access point named `dfltech-switch-XXXXXX` (password: `dfltech-setup`).
 2. Connect with your phone — the captive portal opens automatically (or go to http://192.168.4.1/).
 3. Enter your home Wi-Fi credentials.
+
+If credentials are already saved, the device keeps trying that network and does not open the setup AP after a failed join. Hold **BOOT** for 10 seconds to erase them and start the AP again.
 
 Then add the device in Home Assistant via the ESPHome integration (`dfltech-switch-XXXXXX.local`).
 

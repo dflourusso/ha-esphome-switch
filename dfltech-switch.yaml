@@ -27,13 +27,16 @@ api:
 
 # LIGHT keeps the in-wall Super Mini cooler. NONE reached ~85 C in the 4x2 box.
 # 20 dB held the far-AP bench link; 8.5 dB dropped around -94 dBm.
-# Fallback AP starts after 90s without STA — prefer USB Improv for first setup.
+# No automatic fallback AP: keep retrying saved Wi-Fi. AP starts only with no saved network.
+# post_connect_roaming scans below -49 dBm and can precede Beacon Timeout on UniFi.
 wifi:
   output_power: 20dB
   power_save_mode: LIGHT
   reboot_timeout: 0s
+  post_connect_roaming: false
   ap:
     password: "dfltech-setup"
+    ap_timeout: 0s
   on_connect:
     - lambda: last_failure_on_connect();
     - text_sensor.template.publish:

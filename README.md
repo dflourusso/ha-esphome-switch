@@ -42,7 +42,7 @@ Board: **ESP32-S3 Super Mini** (`esp32-s3-devkitc-1`, 4MB flash). Each input is 
 
 1. Download the latest `*.factory.bin` from [GitHub Releases](https://github.com/dflourusso/ha-esphome-switch/releases), **or** use the browser installer at [dflourusso.github.io/ha-esphome-switch](https://dflourusso.github.io/ha-esphome-switch/) (Chrome/Edge, USB-C connected).
 2. If the browser flasher cannot connect, hold **BOOT**, tap **RST**, then release **BOOT**, and try again.
-3. After flashing, prefer **Configure Wi-Fi** in the installer dialog (USB still connected). SoftAP fallback: join `dfltech-switch-XXXXXX` (password `dfltech-setup`) and open http://192.168.4.1/.
+3. After flashing, prefer **Configure Wi-Fi** in the installer dialog (USB still connected). SoftAP appears only when no Wi-Fi is saved: join `dfltech-switch-XXXXXX` (password `dfltech-setup`) and open http://192.168.4.1/. With saved credentials the device keeps retrying that network and does not open the setup AP on its own.
 4. Enter your home Wi-Fi credentials.
 5. In Home Assistant, add the device via **Settings → Devices & services → ESPHome** (`dfltech-switch-XXXXXX.local`).
 
@@ -52,7 +52,7 @@ When a new version is published, Home Assistant shows a **Firmware** update on t
 
 ### Factory reset
 
-Hold the **BOOT** button (GPIO0) on the Super Mini for **10 seconds**, then release. Wi-Fi credentials are cleared and the setup access point starts again.
+Hold the **BOOT** button (GPIO0) on the Super Mini for **10 seconds**, then release. Wi-Fi credentials are cleared and the setup access point starts again. A weak or missing access point does not open that AP while credentials are still saved.
 
 ### Device naming
 
@@ -111,7 +111,7 @@ Docker cannot pass USB serial reliably on macOS. Compile in Docker, then flash v
 - [ESPHome Web](https://web.esphome.io) — upload `firmware.bin` over USB-C
 - Browser installer on the GitHub Pages site (Chrome/Edge)
 - Prefer **Configure Wi-Fi** in the installer after flash (Improv over USB)
-- SoftAP fallback: hold **BOOT**, tap **RST**, release **BOOT**, then flash if needed; join `dfltech-switch-XXXXXX` / `dfltech-setup`
+- SoftAP only when no Wi-Fi is saved: hold **BOOT** for 10 seconds to factory-reset, then join `dfltech-switch-XXXXXX` / `dfltech-setup`
 
 ## Home Assistant integration
 
@@ -216,7 +216,7 @@ automation:
 
 ## Troubleshooting
 
-**Device won't join Wi-Fi** — Prefer USB **Configure Wi-Fi** after flash. SoftAP fallback: factory reset (BOOT 10s), then re-provision.
+**Device won't join Wi-Fi** — Prefer USB **Configure Wi-Fi** after flash. Saved credentials are retried indefinitely; the setup AP does not start after a failed join. Factory reset (BOOT 10s) clears them and opens the AP. Post-connect roaming is off, so the device stays on the AP it joined.
 
 **Board runs warm** — Super Mini boards run warm under Wi-Fi. SoftAP is hotter than STA. After joining home Wi-Fi (with LIGHT power save), it should settle cooler. Stop if too hot to touch. In-wall / enclosed installs run hotter — prefer airflow and the switch-only firmware (no BLE on this board).
 
